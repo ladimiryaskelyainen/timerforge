@@ -1,0 +1,9 @@
+[project]
+name = "timerforge"
+version = "0.1.0"
+description = "Render systemd service and timer units from a small job spec file."
+authors = [{ name = "Ethan Nakamura" }]
+requires-python = ">=3.10"
+
+[project.scripts]
+timerforge = "cli:main"
