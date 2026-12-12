@@ -38,6 +38,12 @@ class ParseSpecTest(unittest.TestCase):
         self.assertTrue(spec.persistent)
         self.assertEqual(spec.user, "")
 
+    def test_persistent_can_be_turned_off(self):
+        spec = parse_spec(
+            "[job]\nname = zone-pull\ncommand = /bin/true\nschedule = daily\npersistent = no\n"
+        )
+        self.assertFalse(spec.persistent)
+
     def test_invalid_name_is_rejected(self):
         with self.assertRaises(SpecError):
             parse_spec("[job]\nname = DNS_Refresh\ncommand = /bin/true\nschedule = daily\n")
